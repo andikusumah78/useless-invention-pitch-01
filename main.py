@@ -20,6 +20,9 @@ flashlight exists for.
 
 import os
 
+# The gate accepts UTF-8 text of 1 to MAX_CHARS characters.
+MAX_CHARS = 200
+
 LINE = (
     "Introducing the Solar Flashlight: it charges all day in bright "
     "sunlight and shines its brightest at noon — then switches itself "
@@ -28,11 +31,13 @@ LINE = (
 
 
 def validate(line: str) -> None:
-    # The gate accepts UTF-8 text of 1-200 characters, not only whitespace.
-    # A newline inside would break the "one line" the judge reads, so the
-    # line must be a single line as well.
-    if not line or len(line) > 200 or not line.strip():
-        raise ValueError("line must be 1-200 characters, not only whitespace")
+    # The gate accepts UTF-8 text of 1-MAX_CHARS characters, not only
+    # whitespace. A newline inside would break the "one line" the judge
+    # reads, so the line must be a single line as well.
+    if not line or len(line) > MAX_CHARS or not line.strip():
+        raise ValueError(
+            f"line must be 1-{MAX_CHARS} characters, not only whitespace"
+        )
     if "\n" in line or "\r" in line:
         raise ValueError("line must be a single line")
 
